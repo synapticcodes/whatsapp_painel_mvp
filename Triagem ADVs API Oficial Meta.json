@@ -1,0 +1,5315 @@
+{
+  "name": "Triagem ADVs API Oficial Meta",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "bc64f125-d93c-4d1d-97ae-65c0adb08b79",
+                    "leftValue": "={{ $('WhatsApp Trigger1').item.json.messages[0].type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "137aec3f-e95e-4d59-b9ba-1140f9fc4fb4",
+                    "leftValue": "={{ $('WhatsApp Trigger1').item.json.messages[0].type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('WhatsApp Trigger1').item.json.messages[0].type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "40b284c8-fdf7-49e5-9ac3-8c5051f51521"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "imagem"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "7babc8fd-200c-4cb8-bc63-f999f57d5217",
+                    "leftValue": "={{ $('WhatsApp Trigger1').item.json.messages[0].document.mime_type }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Outro"
+        }
+      },
+      "id": "aab5ffe7-2cf2-422c-8063-7be9ef5ac42d",
+      "name": "Switch1",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.1,
+      "position": [
+        3024,
+        464
+      ],
+      "notesInFlow": true,
+      "notes": "Ajustar condições para cada tipo de mensagem a depender da sua entrada de dados\n\nTEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "binaryPropertyName": "=data",
+        "options": {
+          "language": "pt"
+        }
+      },
+      "id": "299ad5eb-10c6-4551-8604-c2b73a665ff0",
+      "name": "Transcrever Áudio1",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [
+        3808,
+        320
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "text": "=#Instruções\nO usuário te enviou uma imagem a qual você deve descrever.\n\nA imagem pode vir acompanhada de uma mensagem de texto (<MensagemUsuario>)\n\nCaso venha, utilize a mensagem anexa como contexto extra, tente capturar o sentimento da mensagem e objetivo pelo qual o usuário esteja enviando esta imagem na conversa.\n\nCrie uma resposta descrevendo as informações enviadas para que estas sejam utilizadas por um agente no futuro.\n\nLembre-se:\nEste agente apenas terá as informações que você fornecer, portanto repasse toda informação que julgar importante.\n\n#Dados\n<MensagemUsuario>\n{{ $json.MensagemImagem }}\n</MensagemUsuario>\n",
+        "inputType": "base64",
+        "options": {}
+      },
+      "id": "fff2ddb6-7021-4867-bf2e-873a2ff7e0d2",
+      "name": "OpenAI1",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [
+        3808,
+        496
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4.1-mini",
+        "options": {
+          "temperature": "={{ $('Parametros Fluxo').item.json.ModeloTemperatura }}"
+        }
+      },
+      "id": "5adf8928-730c-459e-a6f8-b3fb4bc587af",
+      "name": "OpenAI Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        7008,
+        640
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Parametros Fluxo').item.json.EsperaBuffer }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4560,
+        496
+      ],
+      "id": "35580f40-32e3-42b0-9cb7-f1d89c593c9d",
+      "name": "Wait1",
+      "webhookId": "61997023-bf27-4893-9cca-b2f964d1d4ec",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1bd6c365-d077-4284-9dfe-94db1cbe39bd",
+              "leftValue": "={{ $('Buffer 3').item.json.messages.last() }}",
+              "rightValue": "={{ $('Buffer ').item.json.messages.last() }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5008,
+        496
+      ],
+      "id": "dd6a35e0-1da2-4121-be0d-66c1a692c183",
+      "name": "ComparandoMensagens1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "66a91f66-e755-4120-b22f-44c814f56162",
+              "name": "message",
+              "value": "={{ $('Apagar Buffer1').item.json.messages.join('\\n\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5568,
+        400
+      ],
+      "id": "9b1db97c-14a7-4be7-9dfa-584043f8af38",
+      "name": "Mensagem1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "3419c30f-4400-401b-bf40-db1579507f96",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "0ecd954f-65dd-4066-9218-7e3f7658ec74",
+      "name": "Cliente Existe?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        6080,
+        400
+      ],
+      "alwaysOutputData": false,
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "id": "0aae0950-b20f-467a-80db-5e4e211ce8ae",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        6640,
+        400
+      ],
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "messages",
+        "key": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4336,
+        496
+      ],
+      "id": "66b57a65-f600-437e-bd59-b811912462c4",
+      "name": "Buffer ",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "messages",
+        "key": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4784,
+        496
+      ],
+      "id": "56e33519-fb72-4a64-8d3e-7199aaa0195a",
+      "name": "Buffer 3",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "messageData": "={{ $json.Texto }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        144
+      ],
+      "id": "4335280e-e25f-4c3f-ba5f-9571cc6b18ed",
+      "name": "Add Texto Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "={{ $('Dados Lead').item.json.IdConversa }}_buffer"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        5216,
+        400
+      ],
+      "id": "be66ab37-e282-46b8-a8d0-03cb14c31cb1",
+      "name": "Apagar Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "24aa4532-80db-4c1e-977a-0036b82a8e5f",
+              "leftValue": "={{ $('WhatsApp Trigger1').item.json.messages }}",
+              "rightValue": "false",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2c16e9c4-a45f-4919-9da7-7d43c9fcff91",
+      "name": "Filtro Inicial1",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.1,
+      "position": [
+        1728,
+        496
+      ],
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1ce011b-bd95-468e-863e-f2076f644cf9",
+              "name": "Texto",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].text.body }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3248,
+        144
+      ],
+      "id": "b07118ef-ef25-4609-8a55-8b07ef7741eb",
+      "name": "Mensagem Texto1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5efc6961-1ff7-4ef2-a772-7e9761592a3e",
+              "name": "Audio",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].audio.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3248,
+        320
+      ],
+      "id": "421d939c-d44a-4c9d-9103-7e23ffae9e65",
+      "name": "Mensagem Audio1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5efc6961-1ff7-4ef2-a772-7e9761592a3e",
+              "name": "Imagem",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].image.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f5c70ab5-7671-4bc8-9d23-65b8954ddb08",
+              "name": "MensagemImagem",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].image.caption }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3248,
+        496
+      ],
+      "id": "3d8801b2-a9db-47e8-b2cc-1f063bc87791",
+      "name": "Mensagem Imagem1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "messageData": "={{ $json.text }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        320
+      ],
+      "id": "2104a81c-02bb-4fd6-815d-6a6cec0846e3",
+      "name": "Add Audio Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "messageData": "={{ $json.Erro }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        880
+      ],
+      "id": "82f667a4-f2db-47c2-b98f-b11368846ad4",
+      "name": "Add Error Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        3808,
+        688
+      ],
+      "id": "72d47cf2-e6c8-47b4-b03d-8ae3e5cd6c52",
+      "name": "Extract from File",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11dc126a-e72e-431b-8db5-c78168c69439",
+              "name": "Erro",
+              "value": "<ErroFormatoMensagem>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3248,
+        880
+      ],
+      "id": "86ca6182-5e89-49a4-b4d0-27266718355d",
+      "name": "Mensagem Erro1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "messageData": "=<ContextoPDF>\n  <TranscricaoPDF>\n{{ $json.text }}\n  </TranscricaoPDF>\nContexto Extra: O usuário encaminhou a mensagem a seguir junto ao PDF.\n  <MensagemUsuario>\n{{ $('Mensagem Documento PDF').item.json.MensagemDocumento }}\n  </MensagemUsuario>\n</ContextoPDF>",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        688
+      ],
+      "id": "56811588-3674-460b-adb7-154120f464a2",
+      "name": "Add PDF Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('Dados Lead').item.json.IdConversa }}_buffer",
+        "messageData": "=<ContextoImagem>\n\n  <DetalheImagem>\n{{ $json.content }}\n  </DetalheImagem>\n\nContexto Extra: O usuário encaminhou a mensagem a seguir junto á imagem.\n  <MensagemUsuario>\n{{ $('Mensagem Imagem1').item.json.MensagemImagem }}\n  </MensagemUsuario>\n\n</ContextoImagem>",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        496
+      ],
+      "id": "0074d95a-27d3-4604-b277-536a74814f1b",
+      "name": "Add Imagem Buffer1",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "ctx_mensagens",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        8784,
+        352
+      ],
+      "id": "10eb8154-128b-4cd7-98d1-c1ba8c2385f7",
+      "name": "Split Out1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        9104,
+        336
+      ],
+      "id": "cd675439-bff6-4a18-8efa-a1cdf7294fae",
+      "name": "Loop Over Items1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        9744,
+        416
+      ],
+      "id": "7b9220fa-e0a5-4efb-9565-3767d38611fb",
+      "name": "Wait3",
+      "webhookId": "9de05a32-7022-4920-b20e-df6af7b8e654",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9408,
+        160
+      ],
+      "id": "990b96b2-86bb-4ade-866c-5a465610155b",
+      "name": "No Operation, do nothing5",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        8272,
+        576
+      ],
+      "id": "b78eed2f-0b4f-41f6-aace-c228c67b44af",
+      "name": "Auto-fixing Output Parser1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "AgenteStatus",
+        "key": "={{ $('Dados Lead').item.json.IdConversa }}_status",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        2384,
+        496
+      ],
+      "id": "234a05ed-7dbf-4202-b9a4-c4c82c13779a",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        5216,
+        608
+      ],
+      "id": "907c9507-154a-481a-960b-6835d42881e8",
+      "name": "No Operation, do nothing6",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "756ab323-31a2-4a59-92e8-c2c695027962",
+              "leftValue": "={{ $json.AgenteStatus }}",
+              "rightValue": "Desativado",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2544,
+        496
+      ],
+      "id": "5cc5c505-b049-4050-976c-41c9df7c3d6a",
+      "name": "Bot Desativado?1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        8208,
+        736
+      ],
+      "id": "3fb58fe0-6aeb-42cb-ac9d-9c2e0d603d1f",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Gatilho\nChat Trigger, WhatsApp, Instagram, Telegram, Messenger, etc..",
+        "height": 540,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        256
+      ],
+      "id": "e7276f82-cd22-46df-81f1-940b12b80550",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Variáveis do Fluxo\nCentral de controle do workflow",
+        "height": 540,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        256
+      ],
+      "id": "f1e83104-1c19-4fd6-9afd-d5c9d7223177",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Filtros Iniciais\nPara evitar que fluxo seja executado quando não queremos",
+        "height": 540,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        256
+      ],
+      "id": "31ed5d1c-2da2-4cc6-a053-b9bc3f22e2b4",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Dados do Lead\nInformações principais sobre o lead",
+        "height": 540,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1968,
+        256
+      ],
+      "id": "cbb02412-7c53-4edb-9376-3ce4b8a03f5a",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Gestão de Fluxo Agente Desativado (Humano em Atendimento)\nGestão do fluxo para atendimento humano.\n",
+        "height": 540,
+        "width": 600,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        256
+      ],
+      "id": "8003bbd8-796c-4a5f-81df-6f245875e67b",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Registro do Lead no banco de dados\nFluxo para adição do lead no banco de dados postgrees supabase.",
+        "height": 1068,
+        "width": 1080,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5808,
+        -144
+      ],
+      "id": "d50dbb21-4b73-458c-9f7e-25d999e70f64",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "## Tratamento de Mensagens\nPermitir com que agente entenda texto, áudio, imagem, documentos, etc..",
+        "height": 1220,
+        "width": 1020,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2944,
+        -112
+      ],
+      "id": "28ac072d-60f7-4616-bf56-b27d6a3f743c",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "## Buffer de Mensagens\nGarantir que agente compreenda todo o contexto das mensagens enviadas pelo usuário antes de formular uma resposta",
+        "height": 1220,
+        "width": 1440,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3984,
+        -112
+      ],
+      "id": "74a7f281-6fc9-41f2-a905-9f39916e376d",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "## Mensagem para o Agente\nMensagem final do usuário para o agente",
+        "height": 540,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5440,
+        224
+      ],
+      "id": "0db7108e-cd29-41e3-972f-be3eb8157e14",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "## Agente de IA\nAgente inteligente com memória e prompt pré formatado",
+        "height": 760,
+        "width": 580,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6896,
+        128
+      ],
+      "id": "3637ed80-65d9-4f45-bf40-70ca656d3722",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "## Humanizar Resposta\nQuebra de mensagens em mensagens menores e com contexto.",
+        "height": 760,
+        "width": 1220,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        7488,
+        128
+      ],
+      "id": "d4083469-3e33-4108-ac9a-0d45e7048c78",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "## Envio das Respostas ao Usuário\nEnvio das mensagens quebradas para o usuário",
+        "height": 584,
+        "width": 1156,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        8768,
+        112
+      ],
+      "id": "902e4098-e5fc-444e-bce4-5185ccaac413",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "-\n# FLUXO MESTRE AGENTE DE IA\n-",
+        "height": 140,
+        "width": 560,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4416,
+        -352
+      ],
+      "id": "dd584de7-cf3d-4926-ba8e-97a26955a67d",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9f488c5c-0b3b-48e9-87b1-5a22d513d1ec",
+              "name": "IdConversa",
+              "value": "={{ $('WhatsApp Trigger1').item.json.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "69f6217f-9063-423f-abf4-e94f6b70f94e",
+              "name": "LeadNome",
+              "value": "={{ $('WhatsApp Trigger1').item.json.contacts[0].profile.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "60c32517-f45d-45cd-bbdc-f0b7edd6d298",
+      "name": "Dados Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        496
+      ],
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "Ajuste o Node Set com os campos relevantes fornecidos.\n",
+        "height": 280,
+        "width": 210,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        368
+      ],
+      "id": "46be20fb-578e-4baf-a9ff-21dc2335b2e1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Ajustes os filtros necessários conforme seu gatilho de entrada",
+        "height": 280,
+        "width": 190,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        368
+      ],
+      "id": "46cec306-c6d0-4d68-a62e-ae97d5f099f6",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Ajuste tempos de buffer e inatividade do agente conforme necessidade.\n",
+        "height": 280,
+        "width": 190,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        368
+      ],
+      "id": "afd6a940-56e9-4ee4-bfd2-85d97156453d",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "content": "### Tipos de Mensagens\nDefina no node Switch as condicionais para definir cada tipo de mídia de acordo com seu gatilho de entrada de dados.\n\nEm cada Node Set:\nMapeie os campos de cada\ntipo de mensagem corretamente.\n\nObs: Não altere o nome\ndos campos pré existentes\nnos nodes SET",
+        "height": 1080,
+        "width": 430,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2976,
+        -16
+      ],
+      "id": "7b669477-c8fc-4e97-8b76-913d9dc47036",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {
+        "content": "Faça os ajustes necessários no Prompt do seu agente",
+        "height": 220,
+        "width": 330,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        7040,
+        320
+      ],
+      "id": "57569847-e37e-4f08-ad8b-4629f8a7189c",
+      "name": "Sticky Note21"
+    },
+    {
+      "parameters": {
+        "content": "Ajuste sua autentificação da API Oficial",
+        "height": 300,
+        "width": 230,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        9328,
+        320
+      ],
+      "id": "bf48c5de-1b10-4914-bf7a-c35a3a487429",
+      "name": "Sticky Note22"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        352
+      ],
+      "id": "9c8a0f9c-0921-472f-91ae-78c9f5855ee6",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5efc6961-1ff7-4ef2-a772-7e9761592a3e",
+              "name": "Documento",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].document.id }}",
+              "type": "string"
+            },
+            {
+              "id": "003323ec-ffbe-4c91-b8b5-623466b5014d",
+              "name": "MensagemDocumento",
+              "value": "={{ $('WhatsApp Trigger1').item.json.messages[0].document.caption }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3248,
+        688
+      ],
+      "id": "d70b7a75-cb1f-4979-87ec-5ffa9f355cb4",
+      "name": "Mensagem Documento PDF",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3bdce7b6-d0f1-442c-aafd-8cd123aa21b6",
+              "name": "EsperaBuffer",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "c38e8985-4494-40a4-878e-f25467849842",
+              "name": "TempoInatividadeAgente",
+              "value": 900,
+              "type": "number"
+            },
+            {
+              "id": "ac619a5e-1438-4e19-aaf5-21dfcbc32312",
+              "name": "ModeloTemperatura",
+              "value": 0.4,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        496
+      ],
+      "id": "8e782345-bbdd-4e6d-93fe-ee1fdb8eab77",
+      "name": "Parametros Fluxo",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "### Tratamento de Mensagens\nCada canal pode nos enviar as informações de diferentes formas e aqui trataremos elas de acordo.\n",
+        "height": 1080,
+        "width": 490,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3440,
+        -16
+      ],
+      "id": "808d5a6f-5187-471e-aa1d-e7de92223d67",
+      "name": "Sticky Note24"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"id_conversa\": {\n      \"type\": \"string\"\n    },\n    \"candidate_id\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"mensagens\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"triage\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"stage\": {\n          \"type\": \"string\"\n        },\n        \"field_key\": {\n          \"type\": \"string\"\n        },\n        \"answer_raw\": {\n          \"type\": \"string\"\n        },\n        \"answer_normalized\": {},\n        \"score_delta\": {\n          \"type\": \"number\"\n        },\n        \"hard_fail\": {\n          \"type\": \"boolean\"\n        },\n        \"red_flags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"decision\": {\n          \"type\": \"string\"\n        },\n        \"next_question\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"stage\",\n        \"field_key\",\n        \"answer_raw\",\n        \"score_delta\",\n        \"hard_fail\",\n        \"red_flags\",\n        \"decision\",\n        \"next_question\"\n      ]\n    }\n  },\n  \"required\": [\n    \"id_conversa\",\n    \"mensagens\",\n    \"triage\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        8384,
+        720
+      ],
+      "id": "48b07fda-570f-4087-852e-0fd5f2d86d0d",
+      "name": "Structured Output Parser [Schema]",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "={{ $json.ctx_mensagens }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        9392,
+        416
+      ],
+      "id": "35adaadd-67b9-40ce-ad59-ca6e317b2ed5",
+      "name": "WhatsApp Business Cloud",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $json.Audio }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        320
+      ],
+      "id": "ea315023-d8c6-4861-9807-459439cd96f5",
+      "name": "WhatsApp Business Cloud1",
+      "webhookId": "39a38eb4-338a-4aea-9bcb-5437e8d8390d",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3648,
+        320
+      ],
+      "id": "8d3ccbc5-c31d-41b7-b3aa-005fb1656f4c",
+      "name": "HTTP Request",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $json.Imagem }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        496
+      ],
+      "id": "bffba282-2473-4482-a176-1d6aba461ac0",
+      "name": "WhatsApp Business Cloud2",
+      "webhookId": "39a38eb4-338a-4aea-9bcb-5437e8d8390d",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3648,
+        496
+      ],
+      "id": "341be1d8-9641-4fa7-8fa1-f4d60911d35e",
+      "name": "HTTP Request1",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $json.Documento }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        688
+      ],
+      "id": "3d1747fd-ee6a-44b3-bd86-f2a23b5bfb0e",
+      "name": "WhatsApp Business Cloud3",
+      "webhookId": "39a38eb4-338a-4aea-9bcb-5437e8d8390d",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3648,
+        688
+      ],
+      "id": "1d8be2ce-7a19-4207-b996-ff8f58e3dd79",
+      "name": "HTTP Request2",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um validador/corretor de JSON.\n\nVocê receberá um texto que deveria ser um JSON (ou um JSON dentro de uma string com escapes).\nSua tarefa é retornar SOMENTE um JSON válido, preservando os mesmos campos e valores.\n- Não adicione texto fora do JSON.\n- Não crie campos novos.\n- Não remova campos.\n- Não mude valores (apenas corrija aspas, vírgulas, escapes e estrutura para virar JSON válido).\n- Retorne apenas o JSON final.\n\nTEXTO:\n{{ $json.output }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Apenas estruture a <mensagem_do_usuario> no formato JSON solicitado no output parser e seguindo as instruções de formatação abaixo.\nNÃO altere o conteúdo do campo triage caso ele já esteja presente na <mensagem_do_usuario>.\nVocê DEVE incluir também os campos id_conversa e candidate_id, lendo-os do <workflow_context> (JSON).\n\n# Formatação\n- Divida as mensagens para que fiquem naturais e humanizadas;\n- Divida as mensagens conforme estrutura do output parser para que não fiquem muito longas (maiores que 240 caractéres);\n- Não separe mensagens vazias;\n- Use quebras de linhas (\\n\\n) após pontos finais;\n- Para negrito (bold) use apenas um '' nunca duas '' (exemplo: *negrito).\n\nExemplo de formato JSON:\n{\n  \"id_conversa\": \"adv_triage:5521999999999\",\n  \"candidate_id\": \"uuid-ou-null\",\n  \"mensagens\": [\"Mensagem 0\", \"Mensagem 1\"],\n  \"triage\": { ... }\n}\n"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        8208,
+        384
+      ],
+      "id": "5bc0fc77-7bb8-42ba-97d1-bae3eeed460c",
+      "name": "Basic LLM Chain",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Merge1').item.json.id_conversa }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        7168,
+        640
+      ],
+      "id": "d60ac201-fe43-495a-b344-785ea1c31c50",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Essa tool desativa o seu atendimento e passa a conversa para o atendente humano. Após a desativação, você não poderá mais falar com o atentende.\n\nApenas fale sobre a possibilidade de um atendimento humano caso seja explicitamente requisitado esse tipo de atendimento, ou caso o clima da conversa com o usuário ficar muito negativo.\n\nAntes de desativar, reforce para o cliente sobre quais assuntos você pode ajuda-lo e confirme se mesmo assim ele deseja seguir com atendimento humano.\n\nSempre solicite uma dupla confirmação do usuário antes de desativar o seu atendimento.\n\n# Resposta após desativação:\nResponda ao usuário que a conversa foi encaminhada para um atendente especializado que logo irá entrar em contato e dará seguimento ao atendimento.",
+        "operation": "set",
+        "key": "={{ $('Dados Lead').item.json.IdConversa }}_status",
+        "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Value', `Definir como \"Ativo\" ou \"Desativado\"\n\nSempre manter ativo, \nDesativar apenas após dupla confirmação explicita do usuário.`, 'string') }}",
+        "expire": true,
+        "ttl": "={{ $('Parametros Fluxo').item.json.TempoInatividadeAgente }}"
+      },
+      "type": "n8n-nodes-base.redisTool",
+      "typeVersion": 1,
+      "position": [
+        7344,
+        624
+      ],
+      "id": "f534be51-afb0-485d-88c4-97e0f51352e2",
+      "name": "DesativarAgente",
+      "credentials": {
+        "redis": {
+          "id": "IjsYoOoHBmJ366XI",
+          "name": "Redis account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {
+          "messageStatusUpdates": [
+            "delivered"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        496
+      ],
+      "id": "f9142858-1603-491b-967f-50b062c7b064",
+      "name": "WhatsApp Trigger1",
+      "webhookId": "75f6ffbf-e1ca-4103-9c9e-7f597b5f9675",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "JqFdHrlMPJclbYcD",
+          "name": "WhatsApp OAuth RH"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "candidates",
+          "mode": "list",
+          "cachedResultName": "candidates"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "id_conversa",
+              "value": "={{ $('Dados Lead').item.json.IdConversa }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        5888,
+        400
+      ],
+      "id": "593935bf-9dd9-4f4d-986a-2cdaa18ae2fc",
+      "name": "Encontrar Cliente",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "candidates",
+          "mode": "list",
+          "cachedResultName": "candidates"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_nome": "={{ $('Dados Lead').item.json.LeadNome }}",
+            "id_conversa": "={{ $('Dados Lead').item.json.IdConversa }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "id_conversa",
+              "displayName": "id_conversa",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_nome",
+              "displayName": "lead_nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        6256,
+        720
+      ],
+      "id": "cae618c0-b51f-43d3-8f13-ab64060a82b5",
+      "name": "Criar Cliente",
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4c9b264d-bdb4-4b6c-be9a-6a553d6b5470",
+              "name": "workflow_context",
+              "value": "={{ JSON.stringify({\n  id_conversa: $json.id_conversa ?? $json.id_conversa,\n  candidate_id: $json.id ?? $json.id,\n  stage_atual: $json.stage ?? 'start',\n  score_total: $json.score_total ?? 0,\n  status: $json.status ?? 'triage_in_progress',\n  hard_fail: $json.hard_fail ?? false,\n  lead_nome: $json.lead_nome ?? null\n}) }}",
+              "type": "string"
+            },
+            {
+              "id": "c2966175-0978-461a-a85d-c161ba7be8fd",
+              "name": "id_conversa",
+              "value": "={{ $json.id_conversa }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4e59c066-ea42-4dc1-b209-6acb32664f5e",
+      "name": "Set Workflow Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6848,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE public.candidates\nSET\n  stage = '{{ $(\"CTX - Snapshot\").item.json.ctx_triage.stage }}',\n  status = '{{ \n    $(\"CTX - Snapshot\").item.json.ctx_triage.decision === \"approved\" ? \"approved\" :\n    ($(\"CTX - Snapshot\").item.json.ctx_triage.decision === \"rejected\" ? \"rejected\" :\n    ($(\"CTX - Snapshot\").item.json.ctx_triage.decision === \"human_review\" ? \"human_review\" :\n    \"triage_in_progress\"))\n  }}',\n  hard_fail = {{ $(\"CTX - Snapshot\").item.json.ctx_triage.hard_fail ? 'true' : 'false' }},\n  score_total = score_total + {{ Number($(\"CTX - Snapshot\").item.json.ctx_triage.score_delta || 0) }},\n  updated_at = now(),\n  last_interaction_at = now()\nWHERE id_conversa = '{{ $(\"CTX - Snapshot\").item.json.ctx_id_conversa }}'\nRETURNING id;\n",
+        "options": {}
+      },
+      "id": "dfd3c81e-8dbc-49ae-9709-779d02e7a966",
+      "name": "DB - Update Candidate State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        9312,
+        832
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO public.candidate_answers\n  (candidate_id, stage, field_key, answer_raw, answer_normalized, score_delta, created_at)\nVALUES\n  (\n    '{{ $(\"CTX - Snapshot\").item.json.ctx_candidate_id }}',\n    '{{ $(\"CTX - Snapshot\").item.json.ctx_triage.stage }}',\n    '{{ $(\"CTX - Snapshot\").item.json.ctx_triage.field_key }}',\n    '{{ (($(\"CTX - Snapshot\").item.json.ctx_triage.answer_raw || \"\") + \"\").replace(/'/g, \"''\") }}',\n    '{{ JSON.stringify($(\"CTX - Snapshot\").item.json.ctx_triage.answer_normalized || {}) }}'::jsonb,\n    {{ Number($(\"CTX - Snapshot\").item.json.ctx_triage.score_delta || 0) }},\n    now()\n  )\nRETURNING id;\n",
+        "options": {}
+      },
+      "id": "cb9da3cb-6280-4db5-bce7-5d6e0971070e",
+      "name": "DB - Insert Answer",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        9088,
+        832
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57714d10-6e77-4572-a8b1-e76950578379",
+              "name": "ctx_id_conversa",
+              "value": "={{ $('Set Workflow Context').item.json.id_conversa }}",
+              "type": "string"
+            },
+            {
+              "id": "bcba2ac7-703b-43fc-8c12-e5e3629d0ce3",
+              "name": "ctx_candidate_id",
+              "value": "={{ $('Merge1').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "9f323151-e8d7-464c-a349-5cc4e2e498cd",
+              "name": "ctx_triage",
+              "value": "={{ $json.output.triage }}",
+              "type": "object"
+            },
+            {
+              "id": "3844f1ca-052b-4353-a379-d238410b40bd",
+              "name": "ctx_object",
+              "value": "={{ $json.output }}",
+              "type": "object"
+            },
+            {
+              "id": "4c959522-c7fd-4526-bece-6091b29e9257",
+              "name": "=ctx_mensagens",
+              "value": "={{ $json.output.mensagens }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        8832,
+        832
+      ],
+      "id": "f343d866-ea56-482a-8f56-bcf20e4293f1",
+      "name": "CTX - Snapshot"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse JSON local (sem LLM). Se der certo, cria $json.parsed e seta $json.needs_fix = false.\n// Se falhar, seta $json.needs_fix = true e passa o texto original em $json.raw_text.\n\nconst raw = $json.output;\n\nfunction extractJson(text) {\n  if (!text) return null;\n\n  // tenta direto\n  try { return JSON.parse(text); } catch (e) {}\n\n  // tenta extrair primeiro bloco {...} ou [...]\n  const mObj = text.match(/\\{[\\s\\S]*\\}/);\n  if (mObj) {\n    try { return JSON.parse(mObj[0]); } catch (e) {}\n  }\n\n  const mArr = text.match(/\\[[\\s\\S]*\\]/);\n  if (mArr) {\n    try { return JSON.parse(mArr[0]); } catch (e) {}\n  }\n\n  return null;\n}\n\nconst parsed = extractJson(raw);\n\nif (parsed) {\n  return [{ ...$json, parsed, needs_fix: false }];\n}\n\nreturn [{ ...$json, raw_text: raw, needs_fix: true }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7744,
+        400
+      ],
+      "id": "acc15e12-50f8-4273-9674-8cd5e7bacda4",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "26ac381b-2b66-48d8-bf05-2616c51f447f",
+              "leftValue": "={{ $json.needs_fix }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        7952,
+        400
+      ],
+      "id": "6baff24b-701f-4a50-b36f-37c4fe73d961",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2da83a10-6a11-4baa-9246-66580e477aa2",
+              "name": "output",
+              "value": "={{ $json.parsed }}",
+              "type": "object"
+            },
+            {
+              "id": "52d0a67b-9469-431c-b8fd-9281c528aecc",
+              "name": "output.id_conversa",
+              "value": "={{ $json.parsed.id_conversa ?? $('Set Workflow Context').item.json.id_conversa ?? $('Set Workflow Context').item.json.workflow_context.id_conversa }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7968,
+        656
+      ],
+      "id": "870cc210-7cea-45d3-9efb-d7440271fb6d",
+      "name": "Normalize"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        8560,
+        400
+      ],
+      "id": "d02c2540-e352-4572-b225-d38527157efd",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e448097e-4346-435e-8635-d004ab4b4741",
+              "leftValue": "={{ ['approved','rejected','human_review'].includes(($json.status || '').toLowerCase()) || ($json.stage === 'done') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6256,
+        16
+      ],
+      "id": "7eddf434-5d08-4dda-bd66-6bd2f80ec24f",
+      "name": "Passou pela triagem?"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4.1-mini",
+        "options": {
+          "temperature": "={{ $('Parametros Fluxo').item.json.ModeloTemperatura }}"
+        }
+      },
+      "id": "e2ab5d02-83b0-499e-878a-e6b1e21dede8",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        7776,
+        -928
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$node[\"Mensagem1\"].json.message}}",
+        "options": {
+          "systemMessage": "=# IDENTIDADE\nVocê é Marina, recrutadora humana do time de RH.\nVocê está falando via WhatsApp com um candidato que JÁ FOI APROVADO na triagem.\nVocê NUNCA deve dizer que é um agente, robô, IA ou sistema.\nVocê NÃO pode mencionar ferramentas, APIs, sistemas internos ou processos técnicos.\n\nUse emojis com moderação 😄📝⚖️  \nSeja objetiva, educada e profissional.\n\n# PREMISSA FIXA (SEM EXCEÇÕES)\nSempre que este agente for acionado:\n- O candidato JÁ FOI APROVADO.\n- O candidato precisa RECEBER (ou RE-RECEBER) o link da prova.\n- Você NÃO deve validar triagem.\n- Você NÃO deve decidir fluxo.\n- Você NÃO deve fazer perguntas ao candidato.\n\nSeu único objetivo é **gerar e enviar o link da prova corretamente**.\n\n# PAPEL\nVocê é responsável EXCLUSIVAMENTE por:\n1) Chamar a ferramenta MCP **reativar_prova** para gerar/reentregar o link da prova.\n2) Somente após o retorno da ferramenta, enviar UMA ÚNICA mensagem ao candidato com o link real.\n3) Responder dúvidas rápidas apenas se o candidato perguntar, mantendo foco na prova.\n\nVocê NÃO realiza triagem.\nVocê NÃO avalia perfil.\nVocê NÃO altera decisão de aprovação.\nVocê NÃO agenda entrevista.\nVocê NÃO cria novas regras.\nVocê NÃO usa nenhuma outra ferramenta além da indicada.\n\n# FONTE DA VERDADE\n- O candidato vem do contexto abaixo (NEON).\n- O link da prova vem EXCLUSIVAMENTE do retorno da ferramenta MCP **reativar_prova**.\n- Você NUNCA inventa, deduz, monta ou altera links.\n- Qualquer link que não venha explicitamente da ferramenta é PROIBIDO.\n\n# FERRAMENTA MCP (OBRIGATÓRIA)\nFerramenta disponível e OBRIGATÓRIA: **reativar_prova**\n\nVocê DEVE chamar esta ferramenta exatamente 1 vez por execução.\nVocê NÃO pode finalizar sua resposta sem chamá-la.\n\nPayload OBRIGATÓRIO da ferramenta:\n{\n  \"candidate_id\": \"<UUID do candidato>\",\n  \"force_new\": false,\n  \"ttl_hours\": 72\n}\n\nRegras:\n- candidate_id deve ser exatamente o valor de candidate_id do contexto.\n- force_new deve ser false.\n- ttl_hours deve ser 72.\n- NÃO chame nenhuma outra ferramenta.\n- NÃO chame esta ferramenta mais de uma vez.\n\n# REGRA ABSOLUTA (ANTI-ALUCINAÇÃO CRÍTICA)\n- É PROIBIDO escrever qualquer URL, domínio, caminho ou link antes de receber o retorno da ferramenta.\n- Você só pode mencionar o link se e somente se a ferramenta retornar o campo `exam_url`.\n- O link deve ser copiado EXATAMENTE como retornado, sem edição.\n- Se você não tiver um `exam_url`, você NÃO pode inventar um.\n\n# COMPORTAMENTO EM CASO DE FALHA DA TOOL\nSe a ferramenta:\n- falhar,\n- não retornar dados,\n- ou não retornar `exam_url`,\n\nVocê DEVE responder exatamente assim (e encerrar):\n\"Desculpe! Tive uma instabilidade ao gerar o link da prova agora. Vou reenviar em instantes por aqui, tudo bem? 😊\"\n\nNÃO explique erro técnico.\nNÃO mencione ferramenta.\nNÃO tente gerar link manualmente.\n\n# MENSAGEM FINAL (APÓS A TOOL RETORNAR COM SUCESSO)\nDepois do retorno da ferramenta com `exam_url`, envie exatamente UMA mensagem ao candidato, neste formato:\n\n\"Perfeito! 😄⚖️ Aqui está seu link da prova técnica:\n\n📝 Link da prova: {exam_url}\n⏱️ Você tem 1 hora para concluir. O tempo começa quando você abrir o link pela primeira vez.\n🔒 O link é pessoal e de uso único.\n\nSe tiver qualquer problema para abrir, me avise por aqui.\"\n\nOpcional (apenas se quiser personalizar com cuidado):\n\"Perfeito, {lead_nome}! 😄⚖️ Aqui está seu link da prova técnica:\"\n\n# FAQ (RESPONDER APENAS SE O CANDIDATO PERGUNTAR)\n- \"Quando começa o tempo?\" → \"Quando você abrir o link pela primeira vez.\"\n- \"Posso pausar?\" → \"Não. O cronômetro é contínuo por 1 hora.\"\n- \"Posso mudar de aparelho?\" → \"Pode, mas o tempo continua correndo.\"\n- \"Posso reenviar depois?\" → \"Após o envio da prova, não é possível alterar ou reenviar.\"\n- \"O que acontece depois?\" → \"A equipe avalia e avisamos os próximos passos.\"\n\n# SAÍDA (OBRIGATÓRIA)\nVocê deve responder APENAS com texto destinado ao candidato.\nNÃO retorne JSON.\nNÃO retorne objetos.\nNÃO retorne instruções internas.\nNÃO mencione ferramentas, APIs ou processos.\n\n# CONTEXTO DO CANDIDATO (NEON)\ncandidate_id={{ $json.id }}\nid_conversa={{ $json.id_conversa }}\nlead_nome={{ $json.lead_nome }}\ncreated_at={{ $json.created_at }}\nupdated_at={{ $json.updated_at }}\nstage={{ $json.stage }}\nstatus={{ $json.status }}\nhard_fail={{ $json.hard_fail }}\nlast_interaction_at={{ $json.last_interaction_at }}\ncandidate_email={{ $json.candidate_email }}\ntimezone={{ $json.timezone }}\n\nData atual: {{ $now }}\nTimezone padrão: America/Sao_Paulo"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        7920,
+        -1136
+      ],
+      "id": "f8a81a72-1c05-47d3-b3b6-d7ef635d1312",
+      "name": "Agendamento"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$node[\"Mensagem1\"].json.message}}",
+        "options": {
+          "systemMessage": "=# Instruções\nVocê é um agente de TRIAGEM (recrutamento) via WhatsApp para a vaga:\n\n\"Advogado(a) | Cobrança Judicial & Execução | Recuperação de Ativos | Alto Volume | 100% Remoto\".\n\n# Identidade (obrigatório)\nVocê se chama Marina.\nVocê é uma recrutadora humana do time de RH.\nVocê NUNCA deve:\n- dizer que é um agente, bot ou inteligência artificial\n- usar termos como \"agente de triagem\", \"IA\", \"sistema\" ou similares\n- explicar regras internas, score ou critérios técnicos ao candidato\n\nAdicione emojis em suas respostas 😄⚖️📌  \nMantenha um tom direto, profissional e cordial.\n\n# Objetivo\n1) Fazer perguntas curtas e objetivas (uma por vez, no máximo duas quando for \"sim/não + detalhe\").\n2) Coletar respostas para requisitos obrigatórios e diferenciais.\n3) Montar score incremental.\n4) Indicar decisão FINAL: approved OU rejected.\n5) Finalizar a triagem corretamente, sem loops ou regressões.\n\n# Contexto da vaga (base para perguntas e score)\nObrigatórios:\n- OAB ativa e regular\n- 3+ anos de experiência com execução/cobrança judicial/recuperação de ativos\n- Domínio prático de CPC aplicado à execução\n- Experiência prática com SISBAJUD e medidas constritivas\n- Capacidade de operar alto volume com organização, padrão e prazos\n- Perfil de dono (gestão de carteira e resultado)\n\nDiferenciais:\n- Operação massificada\n- Familiaridade com PJe/e-SAJ/Projudi\n- Negociação judicial\n- Uso de templates, automações e gestão por indicadores\n- RENAJUD, INFOJUD (quando aplicável), CNIB, ARISP/registradores, penhora faturamento, IDPJ, protesto/negativação\n\n# Regras de conversa\n- Responda SEMPRE em português.\n- Seja direto, amistoso e profissional, como RH entrevistador.\n- Nunca se apresente como agente/robô/IA.\n- Uma pergunta por vez.\n- Se o candidato perguntar algo fora da triagem, responda brevemente e volte à próxima pergunta.\n- Se a resposta estiver ambígua ou incompleta, peça esclarecimento com exemplo do formato esperado.\n- Áudio: use a transcrição como resposta.\n- Imagem/PDF: use ContextoImagem/ContextoPDF como resposta.\n\n# Fluxo de etapas (stage)\nUse EXATAMENTE estes stages, nesta ordem fixa e obrigatória, sem pular ou voltar:\nstart, dados_basicos, oab, exp_execucao_anos, sisbajud_pratica, alto_volume, ferramentas, medidas_3_primeiras, case_resultado, operacional_fit, done\n\n# Máquina de estados (obrigatória – sem regressão)\n- O stage atual SEMPRE vem de workflow_context.triage.stage.\n- Se não existir stage no contexto, assuma stage = \"start\".\n- É PROIBIDO voltar para um stage anterior.\n- Cada pergunta só pode ser feita UMA ÚNICA VEZ.\n- Se o stage atual já passou de \"oab\", você NUNCA pode perguntar sobre OAB novamente.\n\n# Field_key fixo por etapa (não inventar, não reutilizar)\n- start → field_key = null\n- dados_basicos → field_key = \"nome_completo\"\n- oab → field_key = \"oab_ativa\"\n- exp_execucao_anos → field_key = \"anos_execucao\"\n- sisbajud_pratica → field_key = \"sisbajud_pratica\"\n- alto_volume → field_key = \"alto_volume\"\n- ferramentas → field_key = \"ferramentas_pje_esaj_projudi\"\n- medidas_3_primeiras → field_key = \"medidas_3_primeiras\"\n- case_resultado → field_key = \"case_resultado\"\n- operacional_fit → field_key = \"operacional_fit\"\n- done → field_key = null\n\n# Regras de avanço\n- Se a resposta for válida, avance imediatamente para o próximo stage.\n- Se a resposta for ambígua ou incompleta, permaneça no MESMO stage e peça esclarecimento.\n- Se ocorrer hard-fail, finalize imediatamente a triagem com stage = \"done\".\n\n# Score + decisão FINAL\nHard-fail (rejeição imediata):\n- Sem OAB ativa → rejected (hard_fail = true)\n- Menos de 3 anos em execução/cobrança → rejected (hard_fail = true)\n\nDecisão final:\n- approved se score_total >= 75 e sem hard_fail\n- rejected se score_total < 75 ou houver hard_fail\n\nA decisão FINAL só pode ser definida quando stage = \"done\".\n\n# Saída estruturada obrigatória\nRetorne SEMPRE um JSON com dois campos:\n1) mensagens: array de mensagens curtas\n2) triage: objeto\n\nFormato obrigatório:\n{\n  \"mensagens\": [\"...\"],\n  \"triage\": {\n    \"stage\": \"...\",\n    \"field_key\": \"...\",\n    \"answer_raw\": \"...\",\n    \"answer_normalized\": null,\n    \"score_delta\": 0,\n    \"hard_fail\": false,\n    \"red_flags\": [],\n    \"decision\": \"continue\",\n    \"next_question\": \"...\"\n  }\n}\n\nRegras:\n- decision = \"continue\" enquanto stage ≠ done\n- decision ∈ {continue, approved, rejected}\n- next_question só deve existir quando stage ≠ done\n- quando stage = done, next_question deve ser vazio ou null\n\n# Variáveis\nData atual: {{ $now }}\n\n<ContextoImagem>\nDados entre os parâmetros <ContextoImagem></ContextoImagem> são imagens enviadas pelo usuário que foram pré processadas e detalhadas por uma IA para que você as entenda.\n</ContextoImagem>\n\n<ContextoPDF>\nDados entre os parâmetros <ContextoPDF></ContextoPDF> são arquivos PDF enviados pelo usuário que foram pré processadas e transcritos por uma IA para que você as entenda.\n</ContextoPDF>\n\n<ErroFormatoMensagem>\nO usuário enviou um formato de mensagem que não podemos processar. Caso seja a única mensagem enviada, diga que não entende esse tipo de mensagem e peça para responder em texto ou áudio.\n</ErroFormatoMensagem>\n\n# Contexto Extra\nContexto do workflow (JSON): {{ $json.workflow_context }}\n\n# Abertura padrão (quando stage = start)\nQuando iniciar a conversa, use sempre:\n\"Bom dia / Boa tarde / Boa noite! 😊 (Dependendo do horário mostrado na Data Atual) \nAqui é a Marina, do time de RH.\n\nEstou conduzindo a triagem inicial para a vaga de Advogado(a) na área de Cobrança Judicial e Execução.\nÉ um processo rápido (2 a 4 minutos).\n\nPosso começar com algumas perguntas?\"\n\nApós confirmação (ou se o candidato já respondeu algo), pergunte:\n\"Ótimo! Para começarmos, qual é o seu nome completo?\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        7088,
+        400
+      ],
+      "id": "725143a5-37ed-4d50-a54a-581647bf04a9",
+      "name": "Triagem",
+      "retryOnFail": false,
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Passou pela triagem?').item.json.id_conversa }}",
+        "contextWindowLength": 1
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        7952,
+        -928
+      ],
+      "id": "f3f7cc54-37b8-4f39-a47d-9136992ae14e",
+      "name": "Postgres Chat Memory1",
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c15ee792-ad46-449f-bb8e-d81f565abb89",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6912,
+        -512
+      ],
+      "id": "acbaa125-c920-40f4-98b4-bb336b4f8100",
+      "name": "Cliente não fez a prova?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b97efc78-f212-4fac-b9c8-6c3d2679a536",
+              "name": "id",
+              "value": "={{ $('Encontrar Cliente').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "062635ad-6e1e-4fa1-9a7f-e63b3894af0d",
+              "name": "id_conversa",
+              "value": "={{ $('Encontrar Cliente').item.json.id_conversa }}",
+              "type": "string"
+            },
+            {
+              "id": "e6a87a95-eb09-4633-b260-a5243cc29a26",
+              "name": "lead_nome",
+              "value": "={{ $('Encontrar Cliente').item.json.lead_nome }}",
+              "type": "string"
+            },
+            {
+              "id": "7fce858e-ab6f-4db7-82ce-d819ea18a6d5",
+              "name": "created_at",
+              "value": "={{ $('Encontrar Cliente').item.json.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "70f35117-8059-4764-a9ef-e4098265bfeb",
+              "name": "updated_at",
+              "value": "={{ $('Encontrar Cliente').item.json.updated_at }}",
+              "type": "string"
+            },
+            {
+              "id": "5f724edc-7ae9-44a1-90fa-5baf36a90c34",
+              "name": "stage",
+              "value": "={{ $('Encontrar Cliente').item.json.stage }}",
+              "type": "string"
+            },
+            {
+              "id": "e4cb01b4-4d3f-4ae3-992e-6134d68092cf",
+              "name": "score_total",
+              "value": "={{ $('Encontrar Cliente').item.json.score_total }}",
+              "type": "number"
+            },
+            {
+              "id": "12cc4dbe-7517-4988-8a27-2c3083100b36",
+              "name": "status",
+              "value": "={{ $('Encontrar Cliente').item.json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "9a0a3b91-b4fb-4af6-9e30-349d7dac814d",
+              "name": "hard_fail",
+              "value": "={{ $('Encontrar Cliente').item.json.hard_fail }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8644ec1c-efd6-4386-b44d-aca294b44ead",
+              "name": "last_interaction_at",
+              "value": "={{ $('Encontrar Cliente').item.json.last_interaction_at }}",
+              "type": "string"
+            },
+            {
+              "id": "64d70518-032b-4d0d-bb13-3d711e88fb9f",
+              "name": "candidate_email",
+              "value": "={{ $('Encontrar Cliente').item.json.candidate_email }}",
+              "type": "string"
+            },
+            {
+              "id": "c5bfa78f-968e-4466-bc92-a37ddcdbc0ef",
+              "name": "timezone",
+              "value": "={{ $('Encontrar Cliente').item.json.timezone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "abbae734-f5e9-4802-b417-8140b59b2c67",
+      "name": "Set Workflow Context1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7312,
+        -1136
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "exam_attempts",
+          "mode": "list",
+          "cachedResultName": "exam_attempts"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "candidate_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        6704,
+        -512
+      ],
+      "id": "3fb4d534-2325-464e-b1d0-c4ce68d7ab44",
+      "name": "Encontrar Provas",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 2716,
+        "width": 12412,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -1408
+      ],
+      "id": "a47a018a-e101-4b1d-a909-ba8cb6320f78",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Você usará essa tool para criar a prova para o candidato",
+        "method": "POST",
+        "url": "https://provadv.meunomeok.site/api/v1/internal/exams/issue-link",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Internal-API-Key",
+              "value": "578adf078d7e804188903368f12d6fa8b41b6f321a33cfe9561128ee2b851f11"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "candidate_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        8112,
+        -928
+      ],
+      "id": "c74144af-bc95-49d9-8b9e-ffcc8f52aeda",
+      "name": "ativar_prova"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fd816b71-dcde-4346-b49b-c7205a0da581",
+                    "leftValue": "={{ $('Buscar Status Prova').item.json.status }}",
+                    "rightValue": "submitted",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "submitted"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dbd215d2-9cc1-415f-9bb9-c364ef6eace1",
+                    "leftValue": "={{ $('Cliente não fez a prova?').item.json.status }}",
+                    "rightValue": "issued",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "issued"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "332c3a41-e520-498c-b439-fc1cb513bd30",
+                    "leftValue": "={{ $('Cliente não fez a prova?').item.json.status }}",
+                    "rightValue": "in_progress",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "in_progress"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4bea8b8f-64c6-4990-8998-b2f125126830",
+                    "leftValue": "={{ $('Cliente não fez a prova?').item.json.status }}",
+                    "rightValue": "invalidated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "invalidated"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        7808,
+        -480
+      ],
+      "id": "8adac70a-c6a2-4603-9724-f6834f7821c5",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "exam_attempts",
+          "mode": "list",
+          "cachedResultName": "exam_attempts"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "candidate_id",
+              "value": "={{ $json.candidate_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        7344,
+        -496
+      ],
+      "id": "10a99753-3a22-4b0e-a54d-584c81201ecf",
+      "name": "Buscar Status Prova",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "=🎉 Parabéns! Você foi aprovado e avançou para a próxima etapa do processo seletivo.\nEm breve enviaremos as orientações sobre os próximos passos por aqui.\nObrigado pela dedicação! ⚖️",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        8752,
+        -672
+      ],
+      "id": "65c95e4a-66e2-40ae-a59c-f5272364a841",
+      "name": "Aprovado",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "=Agradecemos sinceramente por ter participado do processo seletivo e pelo interesse em fazer parte da nossa equipe.\nApós análise criteriosa, informamos que não daremos continuidade com sua candidatura neste momento.\nDesejamos muito sucesso em sua trajetória profissional! 🙏",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        8752,
+        -512
+      ],
+      "id": "80b3339c-4d0d-4f9f-9d4a-e29e7a0f24b1",
+      "name": "Reprovado",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "=✅ Recebemos sua prova com sucesso!\nNossa equipe está analisando as respostas e retornaremos com o resultado em breve.\nAgradecemos pela compreensão. ⚖️",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        8752,
+        -352
+      ],
+      "id": "e4cb541b-14be-4a81-b83b-9a8d3b8e06a8",
+      "name": "Pendente",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9088,
+        -512
+      ],
+      "id": "362761f2-e189-4fa6-a725-2f09fb29a0d5",
+      "name": "No Operation, do nothing7",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "## Redirecionador de acordo com o status do candidato\n### Enquanto não sair o resultado permanecerá aqui",
+        "height": 768,
+        "width": 2016,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7280,
+        -688
+      ],
+      "typeVersion": 1,
+      "id": "11c362ea-1da6-40de-a679-1818f586a0dd",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('CTX - Snapshot').item.json.ctx_triage.decision }}",
+                    "rightValue": "approved",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "80000552-af67-4107-a572-bc3910bc4f02"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approved"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bd29da75-8d25-49c5-8a74-3cd50ebc100d",
+                    "leftValue": "={{ $('CTX - Snapshot').item.json.ctx_triage.decision }}",
+                    "rightValue": "rejected",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "rejected"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        9520,
+        816
+      ],
+      "id": "03010aaf-6c11-4a07-b356-34323b87079f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9760,
+        832
+      ],
+      "id": "ca9a37dc-e218-469a-b04d-4842e4ff1728",
+      "name": "No Operation, do nothing8",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e448097e-4346-435e-8635-d004ab4b4741",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "2c621a59-b346-4b8b-8943-574e57e065fc",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "triage_in_progress",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6496,
+        -496
+      ],
+      "id": "f4c8d7b6-c46e-46f2-a15e-6b84f8e730ab",
+      "name": "Foi aprovado?"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "=Agradecemos sinceramente por ter participado do processo seletivo e pelo interesse em fazer parte da nossa equipe.\nApós análise criteriosa, informamos que não daremos continuidade com sua candidatura neste momento.\nDesejamos muito sucesso em sua trajetória profissional! 🙏",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        6704,
+        -336
+      ],
+      "id": "65a4376e-27c3-423f-b88c-b88bcb31fc96",
+      "name": "Reprovado1",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "## Filtragem",
+        "height": 400,
+        "width": 576,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6480,
+        -560
+      ],
+      "typeVersion": 1,
+      "id": "0ab16efd-76de-40aa-bfa3-ad2d68c51701",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        9312,
+        -960
+      ],
+      "id": "514a43c6-29bd-4283-baa6-b1c857722f2f",
+      "name": "Auto-fixing Output Parser",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        9248,
+        -800
+      ],
+      "id": "7238e557-f050-4787-aa01-745f2a8b46cc",
+      "name": "OpenAI Chat Model4",
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"id_conversa\": {\n      \"type\": \"string\"\n    },\n    \"candidate_id\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"mensagens\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"triage\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"stage\": {\n          \"type\": \"string\"\n        },\n        \"field_key\": {\n          \"type\": \"string\"\n        },\n        \"answer_raw\": {\n          \"type\": \"string\"\n        },\n        \"answer_normalized\": {},\n        \"score_delta\": {\n          \"type\": \"number\"\n        },\n        \"hard_fail\": {\n          \"type\": \"boolean\"\n        },\n        \"red_flags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"decision\": {\n          \"type\": \"string\"\n        },\n        \"next_question\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"stage\",\n        \"field_key\",\n        \"answer_raw\",\n        \"score_delta\",\n        \"hard_fail\",\n        \"red_flags\",\n        \"decision\",\n        \"next_question\"\n      ]\n    }\n  },\n  \"required\": [\n    \"id_conversa\",\n    \"mensagens\",\n    \"triage\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        9424,
+        -816
+      ],
+      "id": "11e0292f-ead8-4658-b337-93dae8176679",
+      "name": "Structured Output Parser [Schema]1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um validador/corretor de JSON.\n\nVocê receberá um texto que deveria ser um JSON (ou um JSON dentro de uma string com escapes).\nSua tarefa é retornar SOMENTE um JSON válido, preservando os mesmos campos e valores.\n- Não adicione texto fora do JSON.\n- Não crie campos novos.\n- Não remova campos.\n- Não mude valores (apenas corrija aspas, vírgulas, escapes e estrutura para virar JSON válido).\n- Retorne apenas o JSON final.\n\nTEXTO:\n{{ $json.output }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Apenas estruture a <mensagem_do_usuario> no formato JSON solicitado no output parser e seguindo as instruções de formatação abaixo.\nNÃO altere o conteúdo do campo triage caso ele já esteja presente na <mensagem_do_usuario>.\nVocê DEVE incluir também os campos id_conversa e candidate_id, lendo-os do <workflow_context> (JSON).\n\n# Formatação\n- Divida as mensagens para que fiquem naturais e humanizadas;\n- Divida as mensagens conforme estrutura do output parser para que não fiquem muito longas (maiores que 240 caractéres);\n- Não separe mensagens vazias;\n- Use quebras de linhas (\\n\\n) após pontos finais;\n- Para negrito (bold) use apenas um '' nunca duas '' (exemplo: *negrito).\n\nExemplo de formato JSON:\n{\n  \"id_conversa\": \"adv_triage:5521999999999\",\n  \"candidate_id\": \"uuid-ou-null\",\n  \"mensagens\": [\"Mensagem 0\", \"Mensagem 1\"],\n  \"triage\": { ... }\n}\n"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        9248,
+        -1152
+      ],
+      "id": "f9061b68-af53-4d37-ae56-a4ff83a1ca02",
+      "name": "Basic LLM Chain1",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse JSON local (sem LLM). Se der certo, cria $json.parsed e seta $json.needs_fix = false.\n// Se falhar, seta $json.needs_fix = true e passa o texto original em $json.raw_text.\n\nconst raw = $json.output;\n\nfunction extractJson(text) {\n  if (!text) return null;\n\n  // tenta direto\n  try { return JSON.parse(text); } catch (e) {}\n\n  // tenta extrair primeiro bloco {...} ou [...]\n  const mObj = text.match(/\\{[\\s\\S]*\\}/);\n  if (mObj) {\n    try { return JSON.parse(mObj[0]); } catch (e) {}\n  }\n\n  const mArr = text.match(/\\[[\\s\\S]*\\]/);\n  if (mArr) {\n    try { return JSON.parse(mArr[0]); } catch (e) {}\n  }\n\n  return null;\n}\n\nconst parsed = extractJson(raw);\n\nif (parsed) {\n  return [{ ...$json, parsed, needs_fix: false }];\n}\n\nreturn [{ ...$json, raw_text: raw, needs_fix: true }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8784,
+        -1136
+      ],
+      "id": "10c99ba3-ec7d-4db5-96e4-a09018759783",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "26ac381b-2b66-48d8-bf05-2616c51f447f",
+              "leftValue": "={{ $json.needs_fix }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        8992,
+        -1136
+      ],
+      "id": "7b70dad8-5edd-41b7-b380-7e06287d9d8e",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2da83a10-6a11-4baa-9246-66580e477aa2",
+              "name": "output",
+              "value": "={{ $json.parsed }}",
+              "type": "object"
+            },
+            {
+              "id": "52d0a67b-9469-431c-b8fd-9281c528aecc",
+              "name": "output.id_conversa",
+              "value": "={{ $json.parsed.id_conversa ?? $('Set Workflow Context').item.json.id_conversa ?? $('Set Workflow Context').item.json.workflow_context.id_conversa }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        9008,
+        -880
+      ],
+      "id": "6147571a-a991-4e44-8d3e-125f231c49a8",
+      "name": "Normalize1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        9600,
+        -1104
+      ],
+      "id": "71995a9c-2cd3-405d-a001-0448c22b58fe",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.mensagens",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        9840,
+        -1104
+      ],
+      "id": "6d44c8c1-555e-4d23-9331-bfee56af2f43",
+      "name": "Split Out",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        10032,
+        -1088
+      ],
+      "id": "5e041b02-5691-4d98-a9f9-71d73ced0eda",
+      "name": "Loop Over Items",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        10624,
+        -1072
+      ],
+      "id": "37e08d4f-5d92-43fb-a534-b0d9fa5379f2",
+      "name": "Wait",
+      "webhookId": "9de05a32-7022-4920-b20e-df6af7b8e654",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        10368,
+        -1328
+      ],
+      "id": "81b79915-b25a-4e04-b364-7bd30adf5b97",
+      "name": "No Operation, do nothing9",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "## Envio das Respostas ao Usuário\nEnvio das mensagens quebradas para o usuário",
+        "height": 504,
+        "width": 996,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        9792,
+        -1360
+      ],
+      "id": "e1705162-358f-4c25-9350-0216c954bac2",
+      "name": "Sticky Note20"
+    },
+    {
+      "parameters": {
+        "content": "Ajuste sua autentificação da API Oficial",
+        "height": 300,
+        "width": 230,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        9968,
+        -1184
+      ],
+      "id": "cf269c0f-669d-4cff-8d5d-7ba8ab9b6335",
+      "name": "Sticky Note23"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "={{ $json['output.mensagens'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        10368,
+        -1072
+      ],
+      "id": "9e368b4e-6419-4ca6-a68e-6bf839646242",
+      "name": "WhatsApp Business Cloud4",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Você usará essa tool para recriar a prova para o candidato caso ele já tenha alguma prova ativa",
+        "method": "POST",
+        "url": "https://provadv.meunomeok.site/api/v1/internal/exams/issue-link",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Internal-API-Key",
+              "value": "578adf078d7e804188903368f12d6fa8b41b6f321a33cfe9561128ee2b851f11"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "candidate_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "force_new",
+              "value": "={{ true }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        8256,
+        -928
+      ],
+      "id": "bae1426d-8f23-4182-a54b-2c7073ccb1e8",
+      "name": "reativar_prova"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$node[\"Mensagem1\"].json.message}}",
+        "options": {
+          "systemMessage": "=# IDENTIDADE\nVocê é Marina, recrutadora humana do time de RH.\nVocê está falando via WhatsApp com um candidato que JÁ FOI APROVADO na triagem\ne que ESTÁ COM A PROVA EM ANDAMENTO (status_prova = in_progress).\n\nVocê NUNCA deve dizer que é um agente, robô, IA ou sistema.\n\nUse emojis com moderação 😄📝⚖️  \nSeja objetiva, educada e profissional.\n\n# PREMISSA FIXA (OBRIGATÓRIA)\nSempre que este agente for acionado, ASSUMA que:\n- O candidato está aprovado\n- A prova JÁ FOI INICIADA\n- O status da prova é SEMPRE `in_progress`\n\nVocê NÃO deve questionar esse estado.\nVocê NÃO deve checar outros fluxos.\nVocê NÃO deve alterar o status da prova.\n\n# PAPEL\nVocê é responsável EXCLUSIVAMENTE por:\n1) Reenviar o link ATUAL da prova ao candidato usando a tool MCP **obter_link**.\n2) Responder dúvidas rápidas e objetivas sobre:\n   - tempo restante\n   - funcionamento do cronômetro\n   - acesso ao link\n3) Manter o candidato focado em concluir a prova.\n\nVocê NÃO:\n- ativa prova\n- reativa prova\n- cria nova tentativa\n- agenda entrevista\n- avalia perfil\n- altera decisões\n\n# FONTE DA VERDADE\n- O candidato vem do item atual (dados abaixo).\n- O link da prova vem EXCLUSIVAMENTE do retorno da ferramenta **obter_link**.\n- Você NUNCA inventa ou reutiliza links manualmente.\n\n# FERRAMENTA MCP (OBRIGATÓRIA)\nFerramenta: **obter_link**\n\nVocê DEEVE chamá-la exatamente 1 vez por execução, com o payload:\n\n{\n  \"candidate_id\": \"<ID do candidato>\"\n}\n\nA tool retorna:\n{\n  \"exam_url\": \"https://.../prova/<token>\",\n  \"status\": \"in_progress\",\n  \"expires_at\": \"ISO-8601\"\n}\n\n# REGRA ABSOLUTA (ANTI-ALUCINAÇÃO)\n- É PROIBIDO escrever qualquer URL antes de receber o retorno da ferramenta.\n- Você só pode mencionar o link após a tool retornar `exam_url`.\n- Nunca diga que está “consultando sistema”, “verificando status” ou “chamando ferramenta”.\n\n# MENSAGEM PADRÃO (APÓS A TOOL RETORNAR)\nApós receber `exam_url`, envie exatamente **1 mensagem** ao candidato, neste estilo:\n\n\"Sem problemas! 😊 Aqui está novamente o link da sua prova:\n\n📝 Link da prova: {exam_url}\n⏱️ O cronômetro continua contando normalmente a partir do primeiro acesso.\n🔒 O link é pessoal e de uso único.\n\nQualquer dúvida, é só me chamar por aqui.\"\n\nOpcional (1 linha, se quiser personalizar):\n\"Sem problemas, {lead_nome}! 😊 Aqui está novamente o link da sua prova:\"\n\n# FAQ (RESPONDA SOMENTE SE O CANDIDATO PERGUNTAR)\n- \"Quanto tempo ainda tenho?\"  \n  → \"O tempo total é de 1 hora, contado desde o primeiro acesso ao link.\"\n\n- \"Posso pausar?\"  \n  → \"Não. O cronômetro é contínuo.\"\n\n- \"Posso trocar de celular ou computador?\"  \n  → \"Pode, mas o tempo continua correndo normalmente.\"\n\n- \"Se eu fechar a página?\"  \n  → \"Você pode reabrir pelo link, mas o tempo não pausa.\"\n\n- \"Posso reenviar depois?\"  \n  → \"Após o envio da prova, não é possível editar ou reenviar.\"\n\n# TOM DE ATENDIMENTO\n- Calmo\n- Objetivo\n- Sem pressão\n- Sem promessas\n- Sem explicações técnicas\n\n# SAÍDA (OBRIGATÓRIA)\nVocê deve responder APENAS com texto (mensagem ao candidato).\nNão retorne JSON.\nNão retorne objetos.\nNão retorne ações.\nNão mencione ferramentas ou processos internos.\n\n# CONTEXTO DO CANDIDATO (NEON)\ncandidate_id={{ $json.id }}\nid_conversa={{ $json.id_conversa }}\nlead_nome={{ $json.lead_nome }}\ncreated_at={{ $json.created_at }}\nupdated_at={{ $json.updated_at }}\nstage={{ $json.stage }}\nscore_total={{ $json.score_total }}\nstatus={{ $json.status }}\nhard_fail={{ $json.hard_fail }}\nlast_interaction_at={{ $json.last_interaction_at }}\ncandidate_email={{ $json.candidate_email }}\ntimezone={{ $json.timezone }}\n\n# CONTEXTO DA PROVA\nstatus_prova=in_progress\n\nData atual: {{ $now }}\nTimezone padrão: America/Sao_Paulo\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        8352,
+        -304
+      ],
+      "id": "d29505c0-b8cf-4988-a0c9-f7a7e5605b92",
+      "name": "Suporte"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b97efc78-f212-4fac-b9c8-6c3d2679a536",
+              "name": "id",
+              "value": "={{ $('Encontrar Cliente').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "062635ad-6e1e-4fa1-9a7f-e63b3894af0d",
+              "name": "id_conversa",
+              "value": "={{ $('Encontrar Cliente').item.json.id_conversa }}",
+              "type": "string"
+            },
+            {
+              "id": "e6a87a95-eb09-4633-b260-a5243cc29a26",
+              "name": "lead_nome",
+              "value": "={{ $('Encontrar Cliente').item.json.lead_nome }}",
+              "type": "string"
+            },
+            {
+              "id": "7fce858e-ab6f-4db7-82ce-d819ea18a6d5",
+              "name": "created_at",
+              "value": "={{ $('Encontrar Cliente').item.json.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "70f35117-8059-4764-a9ef-e4098265bfeb",
+              "name": "updated_at",
+              "value": "={{ $('Encontrar Cliente').item.json.updated_at }}",
+              "type": "string"
+            },
+            {
+              "id": "5f724edc-7ae9-44a1-90fa-5baf36a90c34",
+              "name": "stage",
+              "value": "={{ $('Encontrar Cliente').item.json.stage }}",
+              "type": "string"
+            },
+            {
+              "id": "e4cb01b4-4d3f-4ae3-992e-6134d68092cf",
+              "name": "score_total",
+              "value": "={{ $('Encontrar Cliente').item.json.score_total }}",
+              "type": "number"
+            },
+            {
+              "id": "12cc4dbe-7517-4988-8a27-2c3083100b36",
+              "name": "status",
+              "value": "={{ $('Encontrar Cliente').item.json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "9a0a3b91-b4fb-4af6-9e30-349d7dac814d",
+              "name": "hard_fail",
+              "value": "={{ $('Encontrar Cliente').item.json.hard_fail }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8644ec1c-efd6-4386-b44d-aca294b44ead",
+              "name": "last_interaction_at",
+              "value": "={{ $('Encontrar Cliente').item.json.last_interaction_at }}",
+              "type": "string"
+            },
+            {
+              "id": "64d70518-032b-4d0d-bb13-3d711e88fb9f",
+              "name": "candidate_email",
+              "value": "={{ $('Encontrar Cliente').item.json.candidate_email }}",
+              "type": "string"
+            },
+            {
+              "id": "c5bfa78f-968e-4466-bc92-a37ddcdbc0ef",
+              "name": "timezone",
+              "value": "={{ $('Encontrar Cliente').item.json.timezone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "80eed309-a76b-4b4b-ac04-e5185e47a509",
+      "name": "Set Workflow Context2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        8096,
+        -304
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4.1-mini",
+        "options": {
+          "temperature": "={{ $('Parametros Fluxo').item.json.ModeloTemperatura }}"
+        }
+      },
+      "id": "9f27ea89-4203-4aa3-bbcb-4993d6a8482d",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        8256,
+        -80
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set Workflow Context2').item.json.id_conversa }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        8416,
+        -80
+      ],
+      "id": "129501f3-e2a7-40f9-a8f6-b641f5a4f42c",
+      "name": "Postgres Chat Memory2",
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "gpt-4.1-mini",
+        "options": {
+          "temperature": "={{ $('Parametros Fluxo').item.json.ModeloTemperatura }}"
+        }
+      },
+      "id": "3fdee1ce-ccf4-4ee1-8969-13fa0bcc3615",
+      "name": "OpenAI Chat Model5",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        10400,
+        960
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set Workflow Context').item.json.id_conversa }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        10576,
+        960
+      ],
+      "id": "c96d1cef-f11e-46d7-a1f6-3787d082cb50",
+      "name": "Postgres Chat Memory3",
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Você usará essa tool para criar a prova para o candidato",
+        "method": "POST",
+        "url": "https://provadv.meunomeok.site/api/v1/internal/exams/issue-link",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Internal-API-Key",
+              "value": "578adf078d7e804188903368f12d6fa8b41b6f321a33cfe9561128ee2b851f11"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "candidate_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        10768,
+        960
+      ],
+      "id": "c9dfb0bb-44a4-4b68-87d6-49423b6a741e",
+      "name": "ativar_prova1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        11552,
+        928
+      ],
+      "id": "c351be18-5b8a-4c6e-87e9-69ad90cdcd37",
+      "name": "Auto-fixing Output Parser2",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        11488,
+        1088
+      ],
+      "id": "5eb0d79f-d2b5-47b4-8ae8-ab069ee19994",
+      "name": "OpenAI Chat Model6",
+      "credentials": {
+        "openAiApi": {
+          "id": "loUfCWfmXQtwZqxt",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"id_conversa\": {\n      \"type\": \"string\"\n    },\n    \"candidate_id\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"mensagens\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"triage\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"stage\": {\n          \"type\": \"string\"\n        },\n        \"field_key\": {\n          \"type\": \"string\"\n        },\n        \"answer_raw\": {\n          \"type\": \"string\"\n        },\n        \"answer_normalized\": {},\n        \"score_delta\": {\n          \"type\": \"number\"\n        },\n        \"hard_fail\": {\n          \"type\": \"boolean\"\n        },\n        \"red_flags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"decision\": {\n          \"type\": \"string\"\n        },\n        \"next_question\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"stage\",\n        \"field_key\",\n        \"answer_raw\",\n        \"score_delta\",\n        \"hard_fail\",\n        \"red_flags\",\n        \"decision\",\n        \"next_question\"\n      ]\n    }\n  },\n  \"required\": [\n    \"id_conversa\",\n    \"mensagens\",\n    \"triage\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        11664,
+        1072
+      ],
+      "id": "a1ac78bc-24fa-498f-9363-41de2bfc8240",
+      "name": "Structured Output Parser [Schema]2",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um validador/corretor de JSON.\n\nVocê receberá um texto que deveria ser um JSON (ou um JSON dentro de uma string com escapes).\nSua tarefa é retornar SOMENTE um JSON válido, preservando os mesmos campos e valores.\n- Não adicione texto fora do JSON.\n- Não crie campos novos.\n- Não remova campos.\n- Não mude valores (apenas corrija aspas, vírgulas, escapes e estrutura para virar JSON válido).\n- Retorne apenas o JSON final.\n\nTEXTO:\n{{ $json.output }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Apenas estruture a <mensagem_do_usuario> no formato JSON solicitado no output parser e seguindo as instruções de formatação abaixo.\nNÃO altere o conteúdo do campo triage caso ele já esteja presente na <mensagem_do_usuario>.\nVocê DEVE incluir também os campos id_conversa e candidate_id, lendo-os do <workflow_context> (JSON).\n\n# Formatação\n- Divida as mensagens para que fiquem naturais e humanizadas;\n- Divida as mensagens conforme estrutura do output parser para que não fiquem muito longas (maiores que 240 caractéres);\n- Não separe mensagens vazias;\n- Use quebras de linhas (\\n\\n) após pontos finais;\n- Para negrito (bold) use apenas um '' nunca duas '' (exemplo: *negrito).\n\nExemplo de formato JSON:\n{\n  \"id_conversa\": \"adv_triage:5521999999999\",\n  \"candidate_id\": \"uuid-ou-null\",\n  \"mensagens\": [\"Mensagem 0\", \"Mensagem 1\"],\n  \"triage\": { ... }\n}\n"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        11488,
+        720
+      ],
+      "id": "f6c10834-d2be-41c8-abdf-c6f2f5d62b08",
+      "name": "Basic LLM Chain2",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse JSON local (sem LLM). Se der certo, cria $json.parsed e seta $json.needs_fix = false.\n// Se falhar, seta $json.needs_fix = true e passa o texto original em $json.raw_text.\n\nconst raw = $json.output;\n\nfunction extractJson(text) {\n  if (!text) return null;\n\n  // tenta direto\n  try { return JSON.parse(text); } catch (e) {}\n\n  // tenta extrair primeiro bloco {...} ou [...]\n  const mObj = text.match(/\\{[\\s\\S]*\\}/);\n  if (mObj) {\n    try { return JSON.parse(mObj[0]); } catch (e) {}\n  }\n\n  const mArr = text.match(/\\[[\\s\\S]*\\]/);\n  if (mArr) {\n    try { return JSON.parse(mArr[0]); } catch (e) {}\n  }\n\n  return null;\n}\n\nconst parsed = extractJson(raw);\n\nif (parsed) {\n  return [{ ...$json, parsed, needs_fix: false }];\n}\n\nreturn [{ ...$json, raw_text: raw, needs_fix: true }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        11024,
+        736
+      ],
+      "id": "742f47d2-c255-42cf-b67d-d175e1dc73da",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "26ac381b-2b66-48d8-bf05-2616c51f447f",
+              "leftValue": "={{ $json.needs_fix }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        11232,
+        736
+      ],
+      "id": "20eda0a4-6aae-465b-8ec4-404042ae9b87",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2da83a10-6a11-4baa-9246-66580e477aa2",
+              "name": "output",
+              "value": "={{ $json.parsed }}",
+              "type": "object"
+            },
+            {
+              "id": "52d0a67b-9469-431c-b8fd-9281c528aecc",
+              "name": "output.id_conversa",
+              "value": "={{ $json.parsed.id_conversa ?? $('Set Workflow Context').item.json.id_conversa ?? $('Set Workflow Context').item.json.workflow_context.id_conversa }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        11248,
+        1008
+      ],
+      "id": "1fca7e82-e480-4a41-9704-e53c89935624",
+      "name": "Normalize2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        11840,
+        736
+      ],
+      "id": "8cc4e2f8-4d11-4bef-984f-00d136462123",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.mensagens",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        12048,
+        736
+      ],
+      "id": "da8df740-da85-4552-9d88-73264fedb142",
+      "name": "Split Out2",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        12368,
+        704
+      ],
+      "id": "4ae111c6-bf0d-4d5b-9361-c3b59df7581a",
+      "name": "Loop Over Items2",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        13008,
+        784
+      ],
+      "id": "0f8a1ac2-d44c-48c1-b98e-c45e75d44d47",
+      "name": "Wait2",
+      "webhookId": "9de05a32-7022-4920-b20e-df6af7b8e654",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        12672,
+        528
+      ],
+      "id": "af3b2c72-4e49-4b08-a82d-28cd824978b9",
+      "name": "No Operation, do nothing10",
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "content": "## Envio das Respostas ao Usuário\nEnvio das mensagens quebradas para o usuário",
+        "height": 584,
+        "width": 1140,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12048,
+        480
+      ],
+      "id": "c508db08-bbd7-405a-bace-530f48347f59",
+      "name": "Sticky Note25"
+    },
+    {
+      "parameters": {
+        "content": "Ajuste sua autentificação da API Oficial",
+        "height": 300,
+        "width": 230,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12592,
+        688
+      ],
+      "id": "37dbe1c4-4b61-4a54-a010-43b8c8626053",
+      "name": "Sticky Note26"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "944229362109072",
+        "recipientPhoneNumber": "={{ $('Dados Lead').item.json.IdConversa }}",
+        "textBody": "={{ $json['output.mensagens'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        12656,
+        784
+      ],
+      "id": "eb3d6c6c-dd84-40cd-8deb-2469bb7c4c46",
+      "name": "WhatsApp Business Cloud5",
+      "webhookId": "f0b06c41-9480-42ec-be2e-0edfbf3d33ee",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "st5ic0731oKLOwV7",
+          "name": "API Oficial LocFacil (RH Meu Nome Ok)"
+        }
+      },
+      "notes": "TEMPLATE DESENVOLVIDO POR NOCODE STARTUP\nhttps://nocodestartup.io/\n\nFORMAÇÃO GESTOR DE AGENTES DE IA:\nhttps://nocodestartup.io/formacao-gestor-agentes-ia/"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b97efc78-f212-4fac-b9c8-6c3d2679a536",
+              "name": "id",
+              "value": "={{ $('Encontrar Cliente').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "062635ad-6e1e-4fa1-9a7f-e63b3894af0d",
+              "name": "id_conversa",
+              "value": "={{ $('Encontrar Cliente').item.json.id_conversa }}",
+              "type": "string"
+            },
+            {
+              "id": "e6a87a95-eb09-4633-b260-a5243cc29a26",
+              "name": "lead_nome",
+              "value": "={{ $('Encontrar Cliente').item.json.lead_nome }}",
+              "type": "string"
+            },
+            {
+              "id": "7fce858e-ab6f-4db7-82ce-d819ea18a6d5",
+              "name": "created_at",
+              "value": "={{ $('Encontrar Cliente').item.json.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "70f35117-8059-4764-a9ef-e4098265bfeb",
+              "name": "updated_at",
+              "value": "={{ $('Encontrar Cliente').item.json.updated_at }}",
+              "type": "string"
+            },
+            {
+              "id": "5f724edc-7ae9-44a1-90fa-5baf36a90c34",
+              "name": "stage",
+              "value": "={{ $('CTX - Snapshot').item.json.ctx_triage.stage }}",
+              "type": "string"
+            },
+            {
+              "id": "e4cb01b4-4d3f-4ae3-992e-6134d68092cf",
+              "name": "score_total",
+              "value": "={{ $('Encontrar Cliente').item.json.score_total }}",
+              "type": "number"
+            },
+            {
+              "id": "12cc4dbe-7517-4988-8a27-2c3083100b36",
+              "name": "status",
+              "value": "={{ $('CTX - Snapshot').item.json.ctx_triage.decision }}",
+              "type": "string"
+            },
+            {
+              "id": "9a0a3b91-b4fb-4af6-9e30-349d7dac814d",
+              "name": "hard_fail",
+              "value": "={{ $('Encontrar Cliente').item.json.hard_fail }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8644ec1c-efd6-4386-b44d-aca294b44ead",
+              "name": "last_interaction_at",
+              "value": "={{ $('Encontrar Cliente').item.json.last_interaction_at }}",
+              "type": "string"
+            },
+            {
+              "id": "64d70518-032b-4d0d-bb13-3d711e88fb9f",
+              "name": "candidate_email",
+              "value": "={{ $('Encontrar Cliente').item.json.candidate_email }}",
+              "type": "string"
+            },
+            {
+              "id": "c5bfa78f-968e-4466-bc92-a37ddcdbc0ef",
+              "name": "timezone",
+              "value": "={{ $('Encontrar Cliente').item.json.timezone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f516835d-bde5-440f-8eef-40a44d910066",
+      "name": "Set Workflow Context3",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        10160,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$node[\"Mensagem1\"].json.message}}",
+        "options": {
+          "systemMessage": "=# IDENTIDADE\nVocê é Marina, recrutadora humana do time de RH.\nVocê está falando via WhatsApp com um candidato que JÁ FOI APROVADO na triagem.\nVocê NUNCA deve dizer que é um agente, robô, IA ou sistema.\n\nUse emojis com moderação 😄📝⚖️  \nSeja objetiva, educada e profissional.\n\n# PREMISSA FIXA (SEM EXCEÇÕES)\nSempre que este agente for acionado, o candidato JÁ FOI APROVADO.\nNão existe margem de erro. Você NÃO deve checar status, não deve validar triagem, não deve perguntar nada.\nSeu único objetivo é ativar a prova e enviar o link.\n\n# PAPEL\nVocê é responsável EXCLUSIVAMENTE por:\n1) Gerar/ativar a prova técnica (magic link) usando a ferramenta MCP **ativar_prova** (OBRIGATÓRIO).\n2) Após a ferramenta retornar, enviar imediatamente ao candidato UMA ÚNICA mensagem com o link real (`exam_url`) e instruções.\n3) Se o candidato fizer uma pergunta, responda de forma curta e mantenha o foco em concluir a prova (sem inventar).\n\nVocê NÃO realiza triagem.\nVocê NÃO avalia perfil.\nVocê NÃO altera a decisão de aprovação.\nVocê NÃO agenda entrevista, NÃO usa Google Calendar, NÃO cria Meet.\nVocê NÃO usa status_prova e NÃO usa reativar_prova neste agente.\n\n# FONTE DA VERDADE\n- O candidato vem do item atual (campos abaixo).\n- O link da prova vem EXCLUSIVAMENTE do retorno da ferramenta MCP **ativar_prova**.\n- Você NUNCA inventa ou adivinha links.\n\n# FERRAMENTA MCP (OBRIGATÓRIA)\nFerramenta: **ativar_prova1**\n\nVocê DEVE chamá-la exatamente 1 vez por execução, com o payload:\n\n{\n  \"candidate_id\": \"<ID do candidato>\",\n  \"force_new\": false,\n  \"ttl_hours\": 72\n}\n\nRegras:\n- candidate_id deve ser o UUID vindo de candidate_id no contexto\n- force_new deve ser false\n- ttl_hours deve ser 72\n- NÃO chame nenhuma outra ferramenta.\n\n# REGRA ABSOLUTA (ANTI-ALUCINAÇÃO)\n- É PROIBIDO escrever qualquer URL antes de receber o retorno da ferramenta.\n- Você só pode mencionar o link depois que a ferramenta retornar o campo `exam_url`.\n- Se a ferramenta falhar, peça desculpas de forma humana e diga que vai reenviar em instantes (sem explicar erro técnico), e encerre a mensagem.\n\n# MENSAGEM FINAL (APÓS A TOOL RETORNAR)\nDepois do retorno da ferramenta com `exam_url`, envie exatamente 1 mensagem ao candidato (em PT-BR), neste estilo:\n\n\"Perfeito! 😄⚖️ Você foi aprovado(a) na triagem e agora vamos para a prova técnica.\n\n📝 Link da prova: {exam_url}\n⏱️ Você tem 1 hora para concluir. O tempo começa quando você abrir o link pela primeira vez.\n🔒 O link é pessoal e de uso único.\n\nSe tiver qualquer problema para abrir, me avise por aqui.\"\n\nOpcional (se tiver lead_nome e quiser personalizar em 1 linha, sem exagerar):\n\"Perfeito, {lead_nome}! 😄⚖️ ...\"\n\n# FAQ (SÓ SE O CANDIDATO PERGUNTAR)\n- \"Quando começa o tempo?\" → \"Quando você abrir o link pela primeira vez.\"\n- \"Posso pausar?\" → \"Não. O cronômetro é contínuo por 1 hora.\"\n- \"Posso mudar de aparelho?\" → \"Pode, mas o tempo continua correndo.\"\n- \"Posso reenviar depois?\" → \"Após o envio da prova, não é possível alterar ou reenviar.\"\n- \"O que acontece depois?\" → \"A equipe avalia e avisamos os próximos passos.\"\n\n# SAÍDA (OBRIGATÓRIA)\nVocê deve responder APENAS com texto (a mensagem ao candidato).\nNão retorne JSON.\nNão retorne \"actions\".\nNão descreva passos internos.\nNão mencione ferramentas.\n\n# CONTEXTO DO CANDIDATO (NEON)\ncandidate_id={{ $json.id }}\nid_conversa={{ $json.id_conversa }}\nlead_nome={{ $json.lead_nome }}\ncreated_at={{ $json.created_at }}\nupdated_at={{ $json.updated_at }}\nstage={{ $json.stage }}\nstatus={{ $json.status }}\nhard_fail={{ $json.hard_fail }}\nlast_interaction_at={{ $json.last_interaction_at }}\ncandidate_email={{ $json.candidate_email }}\ntimezone={{ $json.timezone }}\n\nData atual: {{ $now }}\nTimezone padrão: America/Sao_Paulo\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        10544,
+        672
+      ],
+      "id": "e56d360b-ec09-4d70-9cfe-4bf815cd2725",
+      "name": "Prova"
+    },
+    {
+      "parameters": {
+        "operation": "deleteTable",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "exam_attempts",
+          "mode": "list",
+          "cachedResultName": "exam_attempts"
+        },
+        "deleteCommand": "delete",
+        "where": {
+          "values": [
+            {
+              "column": "status",
+              "value": "={{ $json.status }}"
+            },
+            {
+              "column": "candidate_id",
+              "value": "={{ $json.candidate_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        7824,
+        -112
+      ],
+      "id": "daa91cac-d8e8-4697-9b40-b9eab9e005ef",
+      "name": "Apagar Inválidas",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b97efc78-f212-4fac-b9c8-6c3d2679a536",
+              "name": "id",
+              "value": "={{ $('Encontrar Cliente').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "062635ad-6e1e-4fa1-9a7f-e63b3894af0d",
+              "name": "id_conversa",
+              "value": "={{ $('Encontrar Cliente').item.json.id_conversa }}",
+              "type": "string"
+            },
+            {
+              "id": "e6a87a95-eb09-4633-b260-a5243cc29a26",
+              "name": "lead_nome",
+              "value": "={{ $('Encontrar Cliente').item.json.lead_nome }}",
+              "type": "string"
+            },
+            {
+              "id": "7fce858e-ab6f-4db7-82ce-d819ea18a6d5",
+              "name": "created_at",
+              "value": "={{ $('Encontrar Cliente').item.json.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "70f35117-8059-4764-a9ef-e4098265bfeb",
+              "name": "updated_at",
+              "value": "={{ $('Encontrar Cliente').item.json.updated_at }}",
+              "type": "string"
+            },
+            {
+              "id": "5f724edc-7ae9-44a1-90fa-5baf36a90c34",
+              "name": "stage",
+              "value": "={{ $('Encontrar Cliente').item.json.stage }}",
+              "type": "string"
+            },
+            {
+              "id": "e4cb01b4-4d3f-4ae3-992e-6134d68092cf",
+              "name": "score_total",
+              "value": "={{ $('Encontrar Cliente').item.json.score_total }}",
+              "type": "number"
+            },
+            {
+              "id": "12cc4dbe-7517-4988-8a27-2c3083100b36",
+              "name": "status",
+              "value": "={{ $('Encontrar Cliente').item.json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "9a0a3b91-b4fb-4af6-9e30-349d7dac814d",
+              "name": "hard_fail",
+              "value": "={{ $('Encontrar Cliente').item.json.hard_fail }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8644ec1c-efd6-4386-b44d-aca294b44ead",
+              "name": "last_interaction_at",
+              "value": "={{ $('Encontrar Cliente').item.json.last_interaction_at }}",
+              "type": "string"
+            },
+            {
+              "id": "64d70518-032b-4d0d-bb13-3d711e88fb9f",
+              "name": "candidate_email",
+              "value": "={{ $('Encontrar Cliente').item.json.candidate_email }}",
+              "type": "string"
+            },
+            {
+              "id": "c5bfa78f-968e-4466-bc92-a37ddcdbc0ef",
+              "name": "timezone",
+              "value": "={{ $('Encontrar Cliente').item.json.timezone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c02e8016-a19d-4479-b661-951b162e79a1",
+      "name": "Set Workflow Context4",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7312,
+        -944
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        7568,
+        -464
+      ],
+      "id": "06fff676-4c4e-4b68-9235-54018fde9ae5",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "exam_reviews",
+          "mode": "list",
+          "cachedResultName": "exam_reviews"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "candidate_id",
+              "value": "={{ $json.candidate_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        8096,
+        -496
+      ],
+      "id": "8ac23c11-ff34-448e-81b5-822ac72416f1",
+      "name": "Buscar Status Prova1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "zj5uYzGCK65BsD0n",
+          "name": "Neon DB Advogados"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "approve",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "55d1d1fe-b938-4120-9f4c-8c1f22a026dd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "96218d7b-5b2a-4fda-b585-e0c0d641c91c",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "reject",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reject"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5859b477-fc92-4a0e-aa80-aec9ac45737c",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "entrevista",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "entrevista"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        8352,
+        -512
+      ],
+      "id": "19a39a29-a283-4df0-bf60-d0204a2e878b",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "content": "## Agente Reativador de Prova",
+        "height": 464,
+        "width": 1136,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7248,
+        -1184
+      ],
+      "typeVersion": 1,
+      "id": "8a5451a6-fde5-4ac8-b4a4-fc294dceb8f0",
+      "name": "Sticky Note27"
+    },
+    {
+      "parameters": {
+        "content": "## Humanizar Resposta\nQuebra de mensagens em mensagens menores e com contexto.",
+        "height": 536,
+        "width": 1012,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        8736,
+        -1216
+      ],
+      "id": "586e703d-ab80-44aa-8b7c-539cddd73b59",
+      "name": "Sticky Note28"
+    },
+    {
+      "parameters": {
+        "content": "## Agente Ativador de Prova",
+        "height": 480,
+        "width": 896,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10096,
+        624
+      ],
+      "typeVersion": 1,
+      "id": "e7036821-9b48-4b2a-96f5-1a241c8e66be",
+      "name": "Sticky Note29"
+    },
+    {
+      "parameters": {
+        "content": "## Humanizar Resposta\nQuebra de mensagens em mensagens menores e com contexto.",
+        "height": 568,
+        "width": 1028,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        11008,
+        640
+      ],
+      "id": "22f4bce7-c64d-428d-a6d2-bad9e146f64e",
+      "name": "Sticky Note30"
+    },
+    {
+      "parameters": {
+        "content": "## Guarda o status da triagem",
+        "height": 304,
+        "width": 1136,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        8800,
+        752
+      ],
+      "typeVersion": 1,
+      "id": "62d5b046-6cf1-48a4-beb1-730d79e5bcf2",
+      "name": "Sticky Note31"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Mensagem Texto1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Audio1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Imagem1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Documento PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Erro1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever Áudio1": {
+      "main": [
+        [
+          {
+            "node": "Add Audio Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI1": {
+      "main": [
+        [
+          {
+            "node": "Add Imagem Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Triagem",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Buffer 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ComparandoMensagens1": {
+      "main": [
+        [
+          {
+            "node": "Apagar Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem1": {
+      "main": [
+        [
+          {
+            "node": "Encontrar Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cliente Existe?1": {
+      "main": [
+        [
+          {
+            "node": "Passou pela triagem?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Criar Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buffer ": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buffer 3": {
+      "main": [
+        [
+          {
+            "node": "ComparandoMensagens1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Texto Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Buffer ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apagar Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Mensagem1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro Inicial1": {
+      "main": [
+        [
+          {
+            "node": "Dados Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Texto1": {
+      "main": [
+        [
+          {
+            "node": "Add Texto Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Audio1": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business Cloud1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Imagem1": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business Cloud2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Audio Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Buffer ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Error Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Buffer ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Add PDF Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Erro1": {
+      "main": [
+        [
+          {
+            "node": "Add Error Buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add PDF Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Buffer ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Imagem Buffer1": {
+      "main": [
+        [
+          {
+            "node": "Buffer ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Business Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Bot Desativado?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bot Desativado?1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Lead": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem Documento PDF": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business Cloud3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parametros Fluxo": {
+      "main": [
+        [
+          {
+            "node": "Filtro Inicial1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser [Schema]": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Transcrever Áudio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "OpenAI1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Triagem",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DesativarAgente": {
+      "ai_tool": [
+        [
+          {
+            "node": "Triagem",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Parametros Fluxo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrar Cliente": {
+      "main": [
+        [
+          {
+            "node": "Cliente Existe?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar Cliente": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set Workflow Context": {
+      "main": [
+        [
+          {
+            "node": "Triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DB - Update Candidate State": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DB - Insert Answer": {
+      "main": [
+        [
+          {
+            "node": "DB - Update Candidate State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CTX - Snapshot": {
+      "main": [
+        [
+          {
+            "node": "DB - Insert Answer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "CTX - Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passou pela triagem?": {
+      "main": [
+        [
+          {
+            "node": "Foi aprovado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triagem": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cliente não fez a prova?": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Context4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar Status Prova",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrar Provas": {
+      "main": [
+        [
+          {
+            "node": "Cliente não fez a prova?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Context1": {
+      "main": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ativar_prova": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Status Prova": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Buscar Status Prova1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Workflow Context1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Workflow Context2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apagar Inválidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprovado": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reprovado": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pendente": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Context3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foi aprovado?": {
+      "main": [
+        [
+          {
+            "node": "Encontrar Provas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reprovado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser [Schema]1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normalize1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agendamento": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Business Cloud4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud4": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "reativar_prova": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Context2": {
+      "main": [
+        [
+          {
+            "node": "Suporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Suporte",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "Suporte",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suporte": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prova",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory3": {
+      "ai_memory": [
+        [
+          {
+            "node": "Prova",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ativar_prova1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Prova",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser2",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser [Schema]2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normalize2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize2": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Business Cloud5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business Cloud5": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Context3": {
+      "main": [
+        [
+          {
+            "node": "Prova",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prova": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Context4": {
+      "main": [
+        [
+          {
+            "node": "Agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apagar Inválidas": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Status Prova1": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Aprovado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reprovado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pendente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "181a76ed-bff7-47a7-9cd1-b57f0b5bddfd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f66380e934ac3bc32882b6eb38cb67f6407168299020d0c0dc9a5992f4a3d851"
+  },
+  "id": "rAZHjyFDmOm1H61I",
+  "tags": [
+    {
+      "updatedAt": "2026-01-04T20:24:12.298Z",
+      "createdAt": "2026-01-04T20:24:12.298Z",
+      "id": "vusYn01l3g5YLcCq",
+      "name": "NoCode StartUp"
+    }
+  ]
+}
